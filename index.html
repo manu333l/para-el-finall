@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para Antonella <3</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #fdfaf6; 
+    color: #4a4a4a; 
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
+    overflow: hidden; 
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: rgba(225, 179, 179, 0.25);
+    filter: blur(130px);
+    top: -10%;
+    left: -10%;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: rgba(242, 234, 225, 0.6);
+    filter: blur(150px);
+    bottom: 5%;
+    right: -10%;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    animation: float 9s linear infinite;
+    opacity: 0.4;
+}
+
+@keyframes float {
+    from { transform: translateY(105vh) rotate(0deg); }
+    to { transform: translateY(-10vh) rotate(360deg); }
+}
+
+#music-control {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(5px);
+    border: 1px solid #f2eae1;
+    color: #cc9696;
+    font-size: 1.1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 10;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 15px rgba(165, 140, 140, 0.1);
+}
+
+#music-control.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 24px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+section.fade {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+h1, h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    color: #2c2c2c;
+    letter-spacing: 0.5px;
+}
+
+h1 {
+    font-size: 2.6rem;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 2.1rem;
+    margin-bottom: 35px;
+}
+
+h2::after {
+    content: '';
+    display: block;
+    width: 45px;
+    height: 1px;
+    background: #e1b3b3;
+    margin: 15px auto 0;
+}
+
+p {
+    max-width: 560px;
+    line-height: 1.9;
+    color: #5a5a5a;
+    font-size: 1.02rem;
+}
+
+#contador {
+    margin-top: 10px;
+    margin-bottom: 30px;
+    color: #cc9696;
+    font-weight: 500;
+    font-size: 1.05rem;
+    letter-spacing: 0.5px;
+}
+
+button.btn-principal {
+    margin-top: 35px;
+    padding: 14px 45px;
+    border: 1px solid #e1b3b3;
+    border-radius: 30px;
+    cursor: pointer;
+    background: #e1b3b3;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(225, 179, 179, 0.25);
+    transition: all .5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+button.btn-principal:hover {
+    transform: translateY(-2px);
+    background: #d49e9e;
+    border-color: #d49e9e;
+    box-shadow: 0 6px 20px rgba(225, 179, 179, 0.35);
+}
+
+.fade {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 1.4s ease, transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    max-width: 700px;
+    margin-top: 20px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(5px);
+    border: 1px solid #f2eae1;
+    padding: 32px 24px;
+    border-radius: 16px;
+    width: 280px;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: #5a5a5a;
+    box-shadow: 0 6px 25px rgba(165, 140, 140, 0.03);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.timeline {
+    text-align: left;
+    max-width: 520px;
+    border-left: 1px solid #e8ded2;
+    padding-left: 30px;
+    margin-top: 25px;
+}
+
+.timeline p {
+    margin-bottom: 35px;
+    position: relative;
+    font-size: 0.98rem;
+}
+
+.timeline p::before {
+    content: '•';
+    position: absolute;
+    left: -36px;
+    color: #e1b3b3;
+    font-size: 1.4rem;
+    top: -4px;
+}
+
+/* CLASE CORREGIDA PARA LA FOTO PRINCIPAL */
+.foto-principal {
+    width: 85%;
+    max-width: 340px;
+    border-radius: 16px;
+    border: 8px solid #ffffff;
+    box-shadow: 0 12px 35px rgba(165, 140, 140, 0.12);
+    opacity: 0;
+    filter: blur(8px); 
+    transform: scale(.95);
+    transition: opacity 1.5s ease, transform 1.5s cubic-bezier(0.16, 1, 0.3, 1), filter 1.5s ease, box-shadow 0.3s ease;
+    cursor: zoom-in;
+}
+
+.foto-principal.show {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+}
+
+.foto-principal.show:hover {
+    box-shadow: 0 15px 40px rgba(225, 179, 179, 0.3);
+}
+
+/* Estilos para el efecto zoom (Overlay) */
+.overlay-foto {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(44, 44, 44, 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: zoom-out;
+}
+
+.overlay-foto.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.overlay-foto img {
+    max-width: 90vw;
+    max-height: 70vh;
+    width: auto;
+    border: 6px solid white;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    transform: scale(0.9);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.overlay-foto.active img {
+    transform: scale(1);
+}
+
+.overlay-hint {
+    color: white;
+    margin-top: 20px;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    opacity: 0.7;
+    font-family: 'Poppins', sans-serif;
+}
+
+.final {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-style: italic;
+    line-height: 2.3;
+}
+
+.line {
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.line.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.typewriter {
+    overflow: hidden;
+    border-right: 2px solid #e1b3b3;
+    white-space: nowrap;
+    margin: 0 auto 30px;
+    animation: 
+        typing 3.5s steps(30, end),
+        blink .8s infinite;
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to { width: 160px; } 
+}
+
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+
+.final-box {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(225, 179, 179, 0.3);
+    padding: 45px 30px;
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(165, 140, 140, 0.06);
+    max-width: 520px;
+    width: 100%;
+    transform: scale(0.96);
+    transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade.show .final-box {
+    transform: scale(1);
+}
+
+.final-symbol {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.8rem;
+    color: #e1b3b3;
+    margin-bottom: 25px;
+    display: inline-block;
+    animation: pulseHeart 3s infinite ease-in-out;
+}
+
+@keyframes pulseHeart {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.08); opacity: 1; filter: drop-shadow(0 0 8px rgba(225, 179, 179, 0.4)); }
+}
+
+.final-text-line {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 1.2s ease, transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    margin-bottom: 18px;
+    font-size: 1.02rem;
+    line-height: 1.8;
+}
+
+.final-text-line:last-child {
+    margin-bottom: 0;
+}
+
+.final-text-line.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.final-text-line.highlight {
+    color: #cc9696;
+    font-weight: 400;
+    margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts"></div>
+
+<div id="music-control" onclick="toggleMusic()">🎵</div>
+
+<div id="photo-overlay" class="overlay-foto" onclick="closePhoto()">
+    <img id="overlay-img" src="" alt="Nosotros Ampliada">
+    <div class="overlay-hint">Toca en cualquier lado para regresar</div>
+</div>
+
+<audio id="music" loop>
+    <source src="mrsmagic.mp3" type="audio/mpeg">
+</audio>
+
+<section id="inicio-sec">
+    <h1>Para Antonella <3</h1>
+    <p id="contador"></p>
+    <p>Hay algo que quería mostrarte...</p>
+    <button class="btn-principal" onclick="startExperience()">Abrir</button>
+</section>
+
+<section id="historia-sec" class="fade">
+    <h2 class="typewriter">Hola Anto ✨</h2>
+    <p>
+        No soy muy bueno encontrando el regalo perfecto, pero pensé que podía hacer algo a mi manera. Después de todo... soy estudiante de Sistemas
+        <br><br>
+        Si soy sincero, cuando te vi por primera vez en el trabajo pensé que eras una chica muy seria.
+        De esas personas a las que cuesta acercarse.
+        <br><br>
+        Y ahora me da risa pensarlo, porque terminé descubriendo a alguien completamente diferente.
+        <br><br>
+        Todo empezó con una conversación al salir del trabajo.
+        Intercambiamos nuestros números y, sin darme cuenta,
+        poco a poco comenzaste a convertirte en una persona muy importante para mí.
+    </p>
+</section>
+
+<section class="fade">
+    <h2>Lo que admiro de ti ✨</h2>
+    <div class="cards">
+        <div class="card">Lo trabajadora y responsable que eres.</div>
+        <div class="card">Lo mucho que te esfuerzas por cumplir tus metas.</div>
+        <div class="card">Lo divertida que eres cuando estamos juntos.</div>
+        <div class="card">La forma en que haces especial cualquier momento.</div>
+    </div>
+</section>
+
+<section class="fade">
+    <h2>Momentos que nunca olvidaré</h2>
+    <div class="timeline">
+        <p>La primera vez que te invité a salir. Estaba muchísimo más nervioso de lo que parecía.</p>
+        <p>Nuestras salidas al cine, cafeterías donde nuestras conversaciones eran interminables.</p>
+        <p>El Coney Active y nuestras peleas en los colchones.</p>
+        <p>El día que fui a verte con lirios porque quería que te sintieras un poquito mejor.</p>
+    </div>
+</section>
+
+<section class="fade">
+    <h2>Nuestra foto</h2>
+    <p>
+        No tenemos muchas fotos juntos. Pero honestamente, no necesito una galería llena.
+        Porque los recuerdos más bonitos los llevo aquí.
+    </p>
+    <br>
+    <img class="foto-principal" src="foto.jpg" alt="Nosotros" onclick="openPhoto(this.src)">
+</section>
+
+<section class="fade">
+    <h2>Gracias ✨</h2>
+    <div class="final">
+        <p class="line">Gracias por cada conversación.</p>
+        <p class="line">Gracias por cada risa.</p>
+        <p class="line">Gracias por cada abrazo.</p>
+        <p class="line">Gracias por permitirme conocerte un poco más cada día.</p>
+        <p class="line" style="font-family: 'Poppins', sans-serif; font-size: 1rem; font-style: normal; margin-top: 15px; color: #cc9696;">
+            Me alegra muchísimo haberte conocido, Anto.
+        </p>
+    </div>
+</section>
+
+<section class="fade">
+    <div class="final-box">
+        <div class="final-symbol"><33</div>
+        <p class="final-text-line">No sé exactamente qué nos espera más adelante...</p>
+        <p class="final-text-line">Pero de algo sí estoy seguro.</p>
+        <p class="final-text-line">Me alegra muchísimo que aquel día saliéramos juntos del trabajo por casualidad.</p>
+        <p class="final-text-line highlight">Porque desde entonces, cada recuerdo contigo ha valido completamente la pena.</p>
+    </div>
+</section>
+
+<script>
+const audio = document.getElementById("music");
+const musicControl = document.getElementById("music-control");
+
+function startExperience(){
+    audio.play();
+    
+    document.body.style.overflow = "auto";
+    document.body.style.overflowX = "hidden"; 
+
+    musicControl.classList.add("show");
+
+    document.getElementById("historia-sec").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function toggleMusic() {
+    if (audio.paused) {
+        audio.play();
+        musicControl.innerHTML = "🎵";
+        musicControl.style.opacity = "1";
+    } else {
+        audio.pause();
+        musicControl.innerHTML = "🔇";
+        musicControl.style.opacity = "0.6"; 
+    }
+}
+
+function openPhoto(src) {
+    const overlay = document.getElementById("photo-overlay");
+    const overlayImg = document.getElementById("overlay-img");
+    overlayImg.src = src;
+    overlay.classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+function closePhoto() {
+    const overlay = document.getElementById("photo-overlay");
+    overlay.classList.remove("active");
+    document.body.style.overflow = "auto";
+    document.body.style.overflowX = "hidden";
+}
+
+const observer = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+        }
+    });
+},{
+    threshold: 0.12
+});
+
+document.querySelectorAll(".fade").forEach(el=>{
+    observer.observe(el);
+});
+
+document.querySelectorAll(".card").forEach((card,index)=>{
+    const cardObserver = new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{
+            if(entry.isIntersecting){
+                setTimeout(()=>{
+                    card.classList.add("show");
+                }, index * 300); 
+            }
+        });
+    });
+    cardObserver.observe(card);
+});
+
+/* SCRIPT CORREGIDO: Apunta específicamente a la foto principal */
+const photo = document.querySelector(".foto-principal");
+const photoObserver = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            photo.classList.add("show");
+        }
+    });
+});
+photoObserver.observe(photo);
+
+const finalSection = document.querySelector(".final");
+const finalObserver = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            document.querySelectorAll(".line").forEach((line,index)=>{
+                setTimeout(()=>{
+                    line.classList.add("show");
+                }, index * 950);
+            });
+        }
+    });
+});
+finalObserver.observe(finalSection);
+
+const finalBox = document.querySelector(".final-box");
+const finalBoxObserver = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            document.querySelectorAll(".final-text-line").forEach((line,index)=>{
+                setTimeout(()=>{
+                    line.classList.add("show");
+                }, index * 1200); 
+            });
+        }
+    });
+},{
+    threshold: 0.15
+});
+finalBoxObserver.observe(finalBox);
+
+function createHeart(){
+    const container = document.querySelector(".hearts");
+    if(!container) return;
+    
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    
+    const iconos = ["❤️", "✨", "❤️", "🌸"];
+    heart.innerHTML = iconos[Math.floor(Math.random() * iconos.length)];
+    
+    if(heart.innerHTML === "✨") {
+        heart.style.color = "#ebd5c1";
+    } else if(heart.innerHTML === "🌸") {
+        heart.style.color = "#e8c3c3";
+    } else {
+        heart.style.color = "#e1b3b3";
+    }
+    
+    heart.style.left = Math.random() * 100 + "%";
+    heart.style.fontSize = (Math.random() * 14 + 10) + "px"; 
+    heart.style.animationDuration = (Math.random() * 5 + 7) + "s";
+    
+    container.appendChild(heart);
+    setTimeout(()=>{
+        heart.remove();
+    }, 9000);
+}
+setInterval(createHeart, 650);
+
+const inicio = new Date("2026-03-01");
+function actualizarTiempo(){
+    const hoy = new Date();
+    const diferencia = hoy - inicio;
+    const dias = Math.floor(diferencia / (1000*60*60*24));
+    document.getElementById("contador").innerHTML = `${dias} días compartiendo momentos contigo <3`;
+}
+actualizarTiempo();
+</script>
+
+</body>
+</html>
